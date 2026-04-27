@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 🔒 WARNA TETAP (tetap sama!) -->
+    <color name="always_white">#FFFFFF</color>
+    <color name="always_black">#000000</color>
+
+    <!-- 🎨 WARNA DINAMIS -->
+    <color name="background">#121212</color>
+    <color name="cardBackground">#1E1E1E</color>
+
+    <color name="textPrimary">#FFFFFF</color>
+    <color name="textSecondary">#B0B0B0</color>
+
+    <!-- PRIMARY -->
+    <color name="purple_500">#BB86FC</color>
+    <color name="purple_700">#3700B3</color>
+
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+
+</resources>

@@ -1,319 +1,225 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/always_white">
 
-    <!-- HEADER -->
-    <LinearLayout
+    <!-- COLLAPSING HEADER -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="180dp"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:background="@drawable/bg_gradient">
+        android:layout_height="wrap_content"
+        android:background="@color/always_black"
+        app:elevation="0dp">
 
-        <!-- SEARCH BAR -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:orientation="horizontal"
-            android:padding="10dp"
-            android:background="@drawable/bg_search"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:src="@android:drawable/ic_menu_search"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:alpha="0.6"/>
-
-            <EditText
-                android:id="@+id/etSearch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Cari Hotel"
-                android:background="@null"
-                android:paddingStart="8dp"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:textColor="@color/black"
-                android:textColorHint="#888888"/>
-        </LinearLayout>
-
-        <!-- FILTER BOX -->
-        <LinearLayout
-            android:layout_marginTop="12dp"
-            android:padding="12dp"
-            android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_filter_box"
-            android:gravity="center_vertical">
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="20dp">
 
-            <!-- KOTA -->
+            <!-- TOP ROW: Greeting + Icon -->
             <LinearLayout
-                android:orientation="vertical"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="📍 Kota"
-                    android:textSize="11sp"
-                    android:textColor="#555555"/>
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvCity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pilih Kota"
-                    android:textColor="#000000"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Selamat datang kembali 👋"
+                        android:textSize="13sp"
+                        android:textColor="#99FFFFFF"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Temukan Kamar Terbaik"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/always_white"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+
             </LinearLayout>
 
-            <!-- DIVIDER -->
-            <View
-                android:layout_width="1dp"
-                android:layout_height="30dp"
-                android:background="#DDDDDD"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"/>
+            <!-- SEARCH BAR -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#1AFFFFFF"
+                app:cardElevation="0dp"
+                android:foreground="?attr/selectableItemBackground">
 
-            <!-- TANGGAL -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:gravity="center_vertical">
+
+
+
+                    <EditText
+                        android:id="@+id/etSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="Cari kamar, tipe, fasilitas..."
+                        android:textColorHint="#66FFFFFF"
+                        android:textColor="@color/always_white"
+                        android:textSize="14sp"
+                        android:paddingStart="10dp"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:singleLine="true"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- FILTER CHIPS -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
 
-                <TextView
+                <LinearLayout
+                    android:id="@+id/filterChipGroup"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📅 Tanggal"
-                    android:textSize="11sp"
-                    android:textColor="#555555"/>
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/tvDate"
-                    android:layout_width="wrap_content"
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- DATE STRIP -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardDateStrip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#26C9A84C"
+                app:cardElevation="0dp"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Pilih Tanggal"
-                    android:textColor="#000000"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
-            </LinearLayout>
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+
+                    <!-- Check In -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="CHECK IN"
+                            android:textSize="10sp"
+                            android:textColor="#80FFFFFF"
+                            android:letterSpacing="0.05"/>
+
+                        <TextView
+                            android:id="@+id/tvCheckIn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pilih Tanggal"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/always_white"
+                            android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
-    </LinearLayout>
-
-    <!-- CONTENT -->
-    <ScrollView
+    <!-- MAIN CONTENT -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:background="@color/always_white">
 
         <LinearLayout
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hotel Populer"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:padding="16dp"/>
 
-            <!-- ✅ PESAN KOSONG jika tidak ada hasil filter -->
-            <TextView
-                android:id="@+id/tvEmpty"
+            <!-- EMPTY STATE -->
+            <LinearLayout
+                android:id="@+id/layoutEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🏨 Tidak ada hotel yang ditemukan"
-                android:textSize="14sp"
-                android:textColor="#888888"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="32dp"
-                android:visibility="gone"/>
+                android:padding="48dp"
+                android:visibility="gone">
 
-            <!-- CARD HOTEL 1 -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardHotel1"
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:src="@drawable/hotel5"
+                    android:alpha="0.3"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tidak ada kamar ditemukan"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/always_black"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Coba ubah filter atau tanggal pencarian"
+                    android:textSize="13sp"
+                    android:textColor="@color/always_black"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- RECYCLERVIEW -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvKamar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="5dp"
-                app:cardBackgroundColor="@color/white">
-
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="150dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/hotel1"/>
-
-                    <LinearLayout
-                        android:padding="12dp"
-                        android:orientation="vertical"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Hotel Grand Indonesia"
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:textSize="16sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Jakarta • ⭐ 4.5"
-                            android:textColor="#888888"
-                            android:layout_marginTop="4dp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 450.000 / malam"
-                            android:textColor="#FF3B30"
-                            android:textStyle="bold"
-                            android:layout_marginTop="8dp"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- CARD HOTEL 2 -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardHotel2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="5dp"
-                app:cardBackgroundColor="@color/white">
-
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="150dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/hotel2"/>
-
-                    <LinearLayout
-                        android:padding="12dp"
-                        android:orientation="vertical"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Hotel Padang Indah"
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:textSize="16sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Padang • ⭐ 4.3"
-                            android:textColor="#888888"
-                            android:layout_marginTop="4dp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 350.000 / malam"
-                            android:textColor="#FF3B30"
-                            android:textStyle="bold"
-                            android:layout_marginTop="8dp"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- CARD HOTEL 3 -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardHotel3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="5dp"
-                app:cardBackgroundColor="@color/white">
-
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="150dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/hotel3"/>
-
-                    <LinearLayout
-                        android:padding="12dp"
-                        android:orientation="vertical"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Hotel Bukittinggi View"
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:textSize="16sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Bukittinggi • ⭐ 4.6"
-                            android:textColor="#888888"
-                            android:layout_marginTop="4dp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 500.000 / malam"
-                            android:textColor="#FF3B30"
-                            android:textStyle="bold"
-                            android:layout_marginTop="8dp"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                android:nestedScrollingEnabled="false"
+                android:clipToPadding="false"/>
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-</LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
