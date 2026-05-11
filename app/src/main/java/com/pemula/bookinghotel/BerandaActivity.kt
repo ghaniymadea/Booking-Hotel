@@ -18,6 +18,7 @@ class BerandaActivity : AppCompatActivity() {
 
         bottomNav = findViewById(R.id.bottomNav)
 
+        // 🔥 Listener pindah fragment
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_beranda -> {
@@ -36,16 +37,23 @@ class BerandaActivity : AppCompatActivity() {
             }
         }
 
+        // 🔥 Default fragment
         if (savedInstanceState == null) {
             val bukaStatus = intent.getBooleanExtra("BUKA_STATUS", false)
-            bottomNav.selectedItemId =
-                if (bukaStatus) R.id.nav_status else R.id.nav_beranda
+
+            if (bukaStatus) {
+                loadFragment(FragmentStatus())
+                bottomNav.selectedItemId = R.id.nav_status
+            } else {
+                loadFragment(FragmentBeranda())
+                bottomNav.selectedItemId = R.id.nav_beranda
+            }
         }
     }
 
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.frameLayout, fragment)
-            .commitNow()
+            .commit()
     }
 }

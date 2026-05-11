@@ -6,5 +6,6 @@ data class Kamar(
     @SerializedName("id") val id: Int,
     @SerializedName("typeId") val typeId: Int,
     @SerializedName("name") val name: String,
-    @SerializedName("pricePerNight") val pricePerNight: Int
+    @SerializedName("pricePerNight") val pricePerNight: Int,
+    @SerializedName("description") val description: String? = null
 )

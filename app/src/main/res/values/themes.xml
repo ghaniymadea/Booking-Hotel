@@ -19,13 +19,9 @@
         <item name="colorSurface">@color/cardBackground</item>
         <item name="colorOnSurface">@color/textPrimary</item>
 
+        <item name="android:navigationBarColor">@color/black</item>
+
     </style>
 
-    <!-- SPLASH -->
-    <style name="Theme.BookingHotel.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/always_white</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
-        <item name="postSplashScreenTheme">@style/Theme.BookingHotel</item>
-    </style>
 
 </resources>

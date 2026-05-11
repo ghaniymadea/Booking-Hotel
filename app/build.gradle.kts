@@ -26,7 +26,6 @@ android {
         }
     }
 
-    // ✅ Tambahkan ini
     buildFeatures {
         viewBinding = true
     }
@@ -43,16 +42,26 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation("androidx.core:core-splashscreen:1.0.1")
+
+    // ❌ Dihapus: core-splashscreen (tidak dipakai lagi)
+
+    // ✅ Material — hanya 1 versi, pakai yang terbaru
     implementation("com.google.android.material:material:1.12.0")
-    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
-    implementation(libs.material)
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
+
     implementation("androidx.fragment:fragment-ktx:1.6.2")
+
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+
+    // ✅ Glide — tampilkan foto profil
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

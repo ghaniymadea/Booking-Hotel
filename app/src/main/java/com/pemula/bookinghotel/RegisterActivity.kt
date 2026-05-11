@@ -1,9 +1,14 @@
 package com.pemula.bookinghotel
 
-import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.pemula.bookinghotel.Services.Client
+import com.pemula.bookinghotel.model.Register
+import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -22,23 +27,68 @@ class RegisterActivity : AppCompatActivity() {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
+            // ✅ VALIDASI
             if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Lengkapi semua data!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // 🔥 SIMPAN DATA
-            val sharedPref = getSharedPreferences("USER_DATA", Context.MODE_PRIVATE)
-            val editor = sharedPref.edit()
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                Toast.makeText(this, "Email tidak valid!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            editor.putString("NAME", name)
-            editor.putString("EMAIL", email)
-            editor.putString("PASSWORD", password)
-            editor.apply()
+            if (password.length < 6) {
+                Toast.makeText(this, "Password minimal 6 karakter", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            Toast.makeText(this, "Register berhasil!", Toast.LENGTH_SHORT).show()
+            val request = Register(
+                id = 0,
+                name = name,
+                email = email,
+                password = password,
+                roleId = 2
+            )
 
-            finish() // kembali ke login
+            // 🔥 COROUTINE
+            lifecycleScope.launch {
+                try {
+                    val response = Client.auth.register(request)
+
+                    if (response.isSuccessful) {
+
+                        // ✅ LANGSUNG ANGGAP BERHASIL
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Register berhasil",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        startActivity(
+                            Intent(this@RegisterActivity, LoginActivity::class.java)
+                        )
+                        finish()
+
+                    } else {
+                        // ambil error dari server
+                        val error = response.errorBody()?.string()
+
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Gagal register: ${response.code()} \n$error",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        "Error: ${e.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         }
     }
 }

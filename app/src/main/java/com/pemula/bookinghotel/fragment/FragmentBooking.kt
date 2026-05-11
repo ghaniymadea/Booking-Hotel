@@ -54,7 +54,7 @@ class FragmentBooking : Fragment() {
 
     private fun observeData() {
         bookingViewModel.bookingList.observe(viewLifecycleOwner) { bookings ->
-            adapter.updateList(bookings)
+            adapter.updateData(bookings)
         }
 
         bookingViewModel.statusUpdated.observe(viewLifecycleOwner) { booking ->

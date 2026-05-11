@@ -2,6 +2,7 @@ package com.pemula.bookinghotel.admin
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -9,17 +10,19 @@ import com.pemula.bookinghotel.LoginActivity
 import com.pemula.bookinghotel.R
 import com.pemula.bookinghotel.fragment.FragmentBerandaAdmin
 import com.pemula.bookinghotel.fragment.FragmentBooking
-import com.pemula.bookinghotel.fragment.FragmentKamar
+import com.pemula.bookinghotel.fragment.FragmentEditRoom
+import com.pemula.bookinghotel.fragment.FragmentKamarAdmin
 
 class AdminActivity : AppCompatActivity() {
+
+    private lateinit var bottomNav: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_admin)
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        bottomNav = findViewById(R.id.bottomNav)
 
-        // 🔥 Default fragment (Beranda)
         replaceFragment(FragmentBerandaAdmin())
 
         bottomNav.setOnItemSelectedListener {
@@ -33,16 +36,31 @@ class AdminActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_kamar -> {
-                    replaceFragment(FragmentKamar())
+                    replaceFragment(FragmentKamarAdmin())
                     true
                 }
                 R.id.nav_logout -> {
-                    logout()
+                    tampilkanDialogLogout()
                     true
                 }
                 else -> false
             }
         }
+    }
+
+    private fun tampilkanDialogLogout() {
+        AlertDialog.Builder(this)
+            .setTitle("Konfirmasi Logout")
+            .setMessage("Apakah kamu yakin ingin keluar?")
+            .setPositiveButton("Ya, Keluar") { _, _ ->
+                logout()
+            }
+            .setNegativeButton("Batal") { dialog, _ ->
+                dialog.dismiss()
+                bottomNav.selectedItemId = R.id.nav_beranda
+            }
+            .setCancelable(false)
+            .show()
     }
 
     private fun replaceFragment(fragment: Fragment) {
@@ -52,11 +70,8 @@ class AdminActivity : AppCompatActivity() {
     }
 
     private fun logout() {
-        // 🔥 Hapus session
         val session = getSharedPreferences("USER_SESSION", MODE_PRIVATE)
         session.edit().clear().apply()
-
-        // 🔥 Pindah ke login dan hapus back stack
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

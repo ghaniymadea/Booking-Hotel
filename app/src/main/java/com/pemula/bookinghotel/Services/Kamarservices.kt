@@ -1,25 +1,40 @@
 package com.pemula.bookinghotel.Services
 
 import com.pemula.bookinghotel.model.Kamar
+import com.pemula.bookinghotel.model.UpdateKamarRequest
 import retrofit2.Response
-import retrofit2.http.DELETE
-import retrofit2.http.GET
-import retrofit2.http.POST
-import retrofit2.http.PUT
+import retrofit2.http.*
 
 interface Kamarservices {
-    @GET(value = "api/v1/room")
+
+    // 🔹 GET ALL
+    @GET("api/v1/room")
     suspend fun getKamar(): Response<List<Kamar>>
 
+    // 🔹 GET BY ID
     @GET("api/v1/room/{roomId}")
-    suspend fun getKamarId(): Response<List<Kamar>>
+    suspend fun getKamarId(
+        @Path("roomId") roomId: Int
+    ): Response<Kamar>
 
+    // 🔹 DELETE
     @DELETE("api/v1/room/{roomId}")
-    suspend fun deleteKamarId(): Response<List<Kamar>>
+    suspend fun deleteKamarId(
+        @Path("roomId") roomId: Int
+    ): Response<Unit>
+
+    // 🔹 POST (TAMBAH)
+
 
     @POST("api/v1/room")
-    suspend fun postKamar(): Response<List<Kamar>>
+    suspend fun postKamar(
+        @Body data: Map<String, Any>
+    ): Response<Kamar>
 
+    // 🔥 PUT (UPDATE)
     @PUT("api/v1/room/{id}")
-    suspend fun putKamar(): Response<List<Kamar>>
+    suspend fun updateKamar(
+        @Path("id") id: Int,
+        @Body request: UpdateKamarRequest
+    ): Response<Unit>
 }

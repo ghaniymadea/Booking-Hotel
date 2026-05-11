@@ -18,6 +18,7 @@ interface UserServices {
     @POST("api/v1/user")
     suspend fun postUser(): Response<List<User>>
 
+
     @DELETE("api/v1/user")
     suspend fun deleteUser(): Response<List<User>>
 

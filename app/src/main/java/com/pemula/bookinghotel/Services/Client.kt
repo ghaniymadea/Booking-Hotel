@@ -4,7 +4,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object Client {
-    private const val BASE_URL = "http://192.168.69.95:3001/"
+    private const val BASE_URL = "http://192.168.69.20:3001/"
 
     private val http by lazy {
         Retrofit.Builder()
@@ -28,4 +28,6 @@ object Client {
     val Booking: BookingServices by lazy {
         http.create(BookingServices::class.java)
     }
+
+
 }

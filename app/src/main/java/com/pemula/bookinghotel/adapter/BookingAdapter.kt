@@ -37,7 +37,6 @@ class BookingAdapter(
         holder.tvId.text = "Booking ID: ${data.id}"
         holder.tvName.text = "Nama: ${data.userName}"
 
-        // statusId: 1=Pending, 2=Confirmed, 3=Cancelled
         val statusText = when (data.statusId) {
             1 -> "PENDING"
             2 -> "CONFIRMED"
@@ -48,13 +47,13 @@ class BookingAdapter(
         holder.tvStatus.text = statusText
 
         when (data.statusId) {
-            1 -> holder.tvStatus.setTextColor(0xFFFF9800.toInt()) // Pending - orange
-            2 -> holder.tvStatus.setTextColor(0xFF4CAF50.toInt()) // Confirmed - green
-            3 -> holder.tvStatus.setTextColor(0xFFF44336.toInt()) // Cancelled - red
+            1 -> holder.tvStatus.setTextColor(0xFFFF9800.toInt())
+            2 -> holder.tvStatus.setTextColor(0xFF4CAF50.toInt())
+            3 -> holder.tvStatus.setTextColor(0xFFF44336.toInt())
             else -> holder.tvStatus.setTextColor(0xFF000000.toInt())
         }
 
-        // Tampilkan tombol hanya kalau PENDING
+        // tombol hanya muncul kalau pending
         if (data.statusId == 1) {
             holder.btnAcc.visibility = View.VISIBLE
             holder.btnReject.visibility = View.VISIBLE
@@ -67,7 +66,8 @@ class BookingAdapter(
         holder.btnReject.setOnClickListener { onReject(data) }
     }
 
-    fun updateList(newList: List<Booking>) {
+    // 🔥 UPDATE DATA TANPA BUAT ADAPTER BARU
+    fun updateData(newList: List<Booking>) {
         list.clear()
         list.addAll(newList)
         notifyDataSetChanged()
